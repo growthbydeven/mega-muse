@@ -1,0 +1,5 @@
+dist/
+*.dmg
+build.log
+AppIcon.icns.b64
+.DS_Store
