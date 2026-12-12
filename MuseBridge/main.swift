@@ -2,7 +2,7 @@ import SwiftUI
 import WebKit
 import AppKit
 
-// Muse Bridge — one window, two Muse accounts, a shared hub between them.
+// Mega Muse — one window, two Muse accounts, a shared hub between them.
 // Honest design: Muse accounts have no API to message each other, so this app
 // is the bridge Dev drives: two separate signed-in sessions side by side,
 // one-click relay with a log, a task board, and a shared folder both
@@ -241,7 +241,7 @@ final class AppState: ObservableObject {
         try? fm.createDirectory(at: folder, withIntermediateDirectories: true)
         let templates: [(String, String)] = [
             ("README.md", """
-            # Muse Bridge — Shared Folder
+            # Mega Muse — Shared Folder
 
             This folder is the shared hub between Dev's two Muse accounts.
 
@@ -366,7 +366,7 @@ final class AppState: ObservableObject {
 
     func setupPrompt(agent: String, other: String) -> String {
         """
-        You are Agent \(agent) in my Muse Bridge setup. I run two Muse accounts side by side in one app: you (Agent \(agent)) and Agent \(other) on the other account. Muse accounts cannot message each other directly, so we share one hub folder called "Muse Bridge Shared" in my Google Drive, connected to both accounts.
+        You are Agent \(agent) in my Mega Muse setup. I run two Muse accounts side by side in one app: you (Agent \(agent)) and Agent \(other) on the other account. Muse accounts cannot message each other directly, so we share one hub folder called "Muse Bridge Shared" in my Google Drive, connected to both accounts.
 
         Please remember this setup:
         1. Before starting work I assign you, check the shared folder: SHARED-MEMORY.md for facts, MESSAGE-QUEUE.md for messages from Agent \(other), and TASK-BOARD.md for your tasks.
@@ -503,7 +503,7 @@ struct ContentView: View {
             Spacer()
             HStack(spacing: 8) {
                 Circle().fill(brandBlue).frame(width: 9, height: 9)
-                Text("Muse Bridge").font(.subheadline.weight(.semibold))
+                Text("Mega Muse").font(.subheadline.weight(.semibold))
                 Text(state.agents.map(\.name).joined(separator: "  ·  "))
                     .font(.subheadline).foregroundColor(.secondary)
             }
@@ -635,7 +635,7 @@ struct ContentView: View {
             state.statusMessage = "Type or paste something first."
             return
         }
-        let wrapped = "[Relay via Muse Bridge]\n\n\(text)"
+        let wrapped = "[Relay via Mega Muse]\n\n\(text)"
         state.copyToClipboard(wrapped)
         state.appendLog(direction: "Dev → \(agent.name)", text: text)
         agent.store.insertIntoChatBox(wrapped) { ok in
@@ -747,9 +747,9 @@ struct ContentView: View {
 }
 
 @main
-struct MuseBridgeApp: App {
+struct MegaMuseApp: App {
     var body: some Scene {
-        WindowGroup("Muse Bridge") {
+        WindowGroup("Mega Muse") {
             ContentView()
         }
         .windowStyle(.hiddenTitleBar)

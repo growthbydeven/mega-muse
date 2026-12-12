@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1 — 12 December 2026
+
+- Renamed from Muse Bridge to Mega Muse. Same app, same icon.
+
 ## 1.0 — 12 December 2026
 
 First release.

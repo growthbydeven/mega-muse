@@ -1,8 +1,8 @@
-Muse Bridge — install (1 minute)
+Mega Muse — install (1 minute)
 
-1. Drag "Muse Bridge" onto the Applications folder in this window.
-2. Open Applications, find Muse Bridge.
-3. First open only: right-click (or Control-click) Muse Bridge, choose Open,
+1. Drag "Mega Muse" onto the Applications folder in this window.
+2. Open Applications, find Mega Muse.
+3. First open only: right-click (or Control-click) Mega Muse, choose Open,
    then click Open again in the popup. This is needed because the app is
    built for you personally, not from the App Store. After that, it opens
    normally with a double-click.

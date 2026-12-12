@@ -1,9 +1,9 @@
 #!/bin/sh
-# Build Muse Bridge.app + DMG. Run from the project folder on the Mac.
+# Build Mega Muse.app + DMG. Run from the project folder on the Mac.
 set -e
 cd "$(dirname "$0")"
-APP="dist/Muse Bridge.app"
-rm -rf dist dmg-staging "Muse Bridge.dmg"
+APP="dist/Mega Muse.app"
+rm -rf dist dmg-staging "Mega Muse.dmg"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp MuseBridge/Info.plist "$APP/Contents/Info.plist"
 
@@ -26,11 +26,11 @@ rm -rf AppIcon.iconset icon-1024.png
 fi
 
 swiftc -O -wmo -parse-as-library -target arm64-apple-macosx14.0 \
-  -o "$APP/Contents/MacOS/MuseBridge" \
+  -o "$APP/Contents/MacOS/MegaMuse" \
   MuseBridge/main.swift \
   -framework SwiftUI -framework WebKit -framework AppKit
 
-strip "$APP/Contents/MacOS/MuseBridge" || true
+strip "$APP/Contents/MacOS/MegaMuse" || true
 # Ad-hoc sign so macOS lets it run locally without a developer account.
 codesign --force --deep --sign - "$APP" || true
 
@@ -38,7 +38,7 @@ mkdir -p dmg-staging
 cp -R "$APP" dmg-staging/
 ln -s /Applications dmg-staging/Applications
 cp README.txt dmg-staging/README.txt
-hdiutil create -volname "Muse Bridge" -srcfolder dmg-staging -ov -format UDZO "Muse Bridge.dmg"
+hdiutil create -volname "Mega Muse" -srcfolder dmg-staging -ov -format UDZO "Mega Muse.dmg"
 rm -rf dmg-staging
-echo "BUILT: $(pwd)/Muse Bridge.dmg"
-ls -lh "Muse Bridge.dmg" "$APP/Contents/MacOS/MuseBridge"
+echo "BUILT: $(pwd)/Mega Muse.dmg"
+ls -lh "Mega Muse.dmg" "$APP/Contents/MacOS/MegaMuse"

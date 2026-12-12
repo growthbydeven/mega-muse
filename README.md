@@ -1,6 +1,6 @@
-# Muse Bridge
+# Mega Muse
 
-Version 1.0
+Version 1.1
 
 A small Mac app. It puts your Muse accounts side by side in one window.
 
@@ -25,10 +25,10 @@ So this app is the bridge, and you drive it. One press from you moves a message 
 
 ## Install
 
-1. Open `Muse Bridge.dmg`.
-2. Drag **Muse Bridge** onto **Applications**.
+1. Open `Mega Muse.dmg`.
+2. Drag **Mega Muse** onto **Applications**.
 3. Open Applications.
-4. First time only: right-click Muse Bridge, click **Open**, then click **Open** again.
+4. First time only: right-click Mega Muse, click **Open**, then click **Open** again.
 
 That last step is needed because this app is made for you. It is not from the App Store.
 
@@ -79,7 +79,7 @@ xcode-select --install
 ./build.sh
 ```
 
-That makes `Muse Bridge.dmg` in this folder.
+That makes `Mega Muse.dmg` in this folder.
 
 ## What is in this repo
 
