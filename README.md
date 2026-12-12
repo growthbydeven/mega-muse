@@ -1,65 +1,49 @@
 # Mega Muse
 
-Version 1.1
+There is no app like this on planet Earth right now, and I say that after looking for one and not finding it, so we built it in one night and now I am sharing it with the community because if you are running more than one Muse agent you already know the pain of switching windows and losing the thread and copying things from one chat to another like it is 2010.
 
-A small Mac app. It puts your Muse accounts side by side in one window.
+Mega Muse puts all your Muse agents in one clean Mac window, side by side, each one signed in with its own account, each one alive at the same time, so Super Dela can be building while Zeta is researching while Suju is reviewing, and you just sit there watching your team work like a founder watching his office from the door.
 
-You can use 2, 3, or 4 Muse accounts at the same time. Each one stays signed in. They do not mix.
+![Mega Muse with three agents side by side](docs/screenshot.png)
 
-## What it does
+That screenshot is real, three agents, one window, no tabs, no switching, no logging in and out, and this is exactly how I work now every single day.
 
-- Shows each Muse account in its own pane.
-- 2 agents sit side by side.
-- 3 agents sit in 3 tall columns.
-- 4 agents sit in a 2 by 2 grid.
-- Press **+** at the top right to add an agent.
-- Press **×** on a pane to remove that agent. Its login is kept if you add it back.
-- Type in the relay bar at the bottom. Press an agent name. The text goes to that agent.
-- Nothing sends by itself. You always press Enter in the chat.
+## Why this will change how you use Muse
 
-## One honest thing
+One agent is powerful, but two or three agents working at the same time is a completely different game, because while one is deep in a task the other can plan the next move and the third can check the work, and you stop being the bottleneck who carries messages between windows.
 
-Muse accounts cannot talk to each other on their own. There is no API for that.
+The layout is dynamic and it just works, two agents sit side by side, three agents sit in three tall columns, four agents sit in a clean 2 by 2 grid, press the plus button to add an agent, press the cross to remove one, and its login is kept safe if you ever add it back.
 
-So this app is the bridge, and you drive it. One press from you moves a message from one agent to the next.
+At the bottom there is a relay bar, you type once, you press the name of the agent who should get it, and the message lands in their chat box with a log saved, nothing ever sends by itself, you always press Enter, you are always in control.
 
-## Install
+It feels like a proper native Mac app because it is one, Liquid Glass, smooth springs, tiny footprint, fast, clean, minimal, no extra features fighting for your attention, just your agents and your work.
 
-1. Open `Mega Muse.dmg`.
-2. Drag **Mega Muse** onto **Applications**.
-3. Open Applications.
-4. First time only: right-click Mega Muse, click **Open**, then click **Open** again.
+## The crazy part: give them one shared brain
 
-That last step is needed because this app is made for you. It is not from the App Store.
+This is where it gets wild, because if you connect the same Google Drive folder to every Muse account, your agents start sharing one memory, one task board and one message queue, so one agent writes what it learned and the next agent reads it and continues from there like they were in the same room the whole time.
 
-## First use
+Here is the full setup, simple and easy:
 
-1. Left pane: sign in with Muse account 1.
-2. Right pane: sign in with Muse account 2.
-3. Click the name at the top of each pane. Type the agent name. For example: Super Dela, Zeta.
-4. Press **+** if you want a third agent. Sign in there too.
+1. Make one folder in Google Drive and name it `Muse Bridge Shared`.
+2. Connect that same Google Drive account inside every Muse account you use.
+3. Open Mega Muse and press the panel button at the top right.
+4. Go to the Setup tab and press **Choose shared folder**, then pick that Drive folder.
+5. Copy the setup prompt for each agent from the Setup tab and paste it into that agent's chat, one time only.
+6. That is it, now they share `SHARED-MEMORY.md` for facts, `MESSAGE-QUEUE.md` for notes to each other, `TASK-BOARD.md` for who is doing what, and `relay-log.md` so nothing is ever lost.
 
-## Give them one shared brain
+Test it once and you will smile, tell Agent A to write your launch date in the shared memory, then ask Agent B what the launch date is, and when B answers correctly without you telling it anything, you will understand why I could not keep this to myself.
 
-The agents can share one folder. Then they read and write the same notes.
+One honest thing, Muse accounts cannot message each other on their own because there is no API for that, so Mega Muse is the bridge and you drive it with one press, and with the shared Drive brain that one press is honestly all it takes.
 
-1. Make a folder in Google Drive. Name it `Muse Bridge Shared`.
-2. Connect that same Google Drive to every Muse account.
-3. In the app, press the panel button at the top right.
-4. Go to the **Setup** tab.
-5. Press **Choose shared folder**. Pick the Drive folder.
-6. Copy the setup prompt for each agent. Paste it into that agent's chat, one time.
+## Install in one minute
 
-The app makes these files in the folder:
+1. Download `Mega Muse.dmg` from the latest release on this repo.
+2. Open it and drag **Mega Muse** onto **Applications**.
+3. First time only, right-click Mega Muse, click **Open**, then click **Open** again.
+4. Sign in on the left pane with account one, sign in on the right pane with account two.
+5. Click each pane name and name your agents, press plus if you want a third or fourth, and start working.
 
-- `SHARED-MEMORY.md` — facts every agent should know.
-- `MESSAGE-QUEUE.md` — notes from one agent to the next.
-- `TASK-BOARD.md` — who is doing what.
-- `relay-log.md` — every relayed message, so nothing is lost.
-
-Test it: tell Agent A, "Write in SHARED-MEMORY that our launch date is Monday." Then ask Agent B, "Check the shared folder. What is our launch date?" If B answers, the shared brain works.
-
-No Obsidian is needed. Obsidian only shows the files in a nice way. It does not make the brain. The Drive folder is the brain.
+That right-click step exists because this is a community build and not an App Store app, it takes two seconds and you only do it once.
 
 ## Keys
 
@@ -72,36 +56,23 @@ No Obsidian is needed. Obsidian only shows the files in a nice way. It does not 
 
 ## Build it yourself
 
-You need a Mac with Xcode Command Line Tools.
+You need a Mac with Xcode Command Line Tools, then two commands and you have your own copy:
 
 ```sh
 xcode-select --install
 ./build.sh
 ```
 
-That makes `Mega Muse.dmg` in this folder.
+The whole app is basically one Swift file, `MuseBridge/main.swift`, read it, learn from it, improve it, that is the point of sharing it.
 
-## What is in this repo
+## Privacy, clearly
 
-- `MuseBridge/main.swift` — the whole app. One file.
-- `MuseBridge/Info.plist` — app name and version.
-- `MuseBridge/make-icon.swift` — draws a backup icon.
-- `AppIcon.icns` — the app icon.
-- `build.sh` — builds the app and the DMG.
-- `README.txt` — the short install note inside the DMG.
-- `CHANGELOG.md` — what changed in each version.
+This is **not an official Muse app**, it is a community build made by a Muse user for Muse users, it collects no data, it has no tracking and no analytics, each pane keeps its own login on your own Mac, relay text is saved only in your own shared folder log, and nothing is ever sent anywhere by itself.
 
-## If something is wrong
+## Help make it better
 
-- **A pane is blank.** Press the reload icon on that pane.
-- **Sign-in loops.** Press the home icon. Sign in again. Use the email or phone code if it asks.
-- **Relay text did not appear.** It is copied. Click that agent's chat box. Press `Cmd+V`.
-- **The app will not open the first time.** Right-click it. Click **Open**. Click **Open** again.
-- **Agents cannot see the shared folder.** Connect the same Google Drive to that account first.
+I am not selling anything here, I just wanted this to exist and now I want it to get better with the community, so if you use it and something feels off, or you have an idea that would make your agents work even better together, open an issue, send a pull request, or just tell me what you built with it.
 
-## Privacy
+If Mega Muse saves you even one hour of window switching, star the repo so more Muse users find it, and share it with that one friend who is running three accounts in three browser windows right now and suffering in silence.
 
-- Each pane keeps its own login on your Mac.
-- The app sends nothing anywhere by itself.
-- Relay text is saved only in your shared folder log.
-- No tracking. No analytics.
+Built with love for the Muse community. Now go run your whole team from one window.
